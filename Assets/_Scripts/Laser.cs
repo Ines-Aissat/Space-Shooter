@@ -5,6 +5,7 @@ public class Laser : MonoBehaviour
     public float speed = 18f;
     public float lifeTime = 3f;
 
+
     void Start()
     {
         Destroy(gameObject, lifeTime);
@@ -19,13 +20,21 @@ public class Laser : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            if (GameManager.Instance != null)
+            while (other.GetComponent<Enemy>().hp > 0)
             {
-                GameManager.Instance.AddScore(GameManager.Instance.scorePerEnemy);
+                other.GetComponent<Enemy>().hp--;
+                other.GetComponent<Enemy>().Flash();
+                Destroy(gameObject);
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.AddScore(GameManager.Instance.scorePerEnemy);
+                }
+                if (other.GetComponent<Enemy>().hp <= 0)
+                {
+                    Destroy(other.gameObject);
+                }
+                break;
             }
-
-            Destroy(other.gameObject);
-            Destroy(gameObject);
         }
     }
 }
