@@ -3,10 +3,10 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     public GameObject enemyPrefab;
-    public float spawnInterval = 1.2f;
-    public float minSpawnInterval = 0.35f;
+    public float spawnInterval = 1.1f;
+    public float minSpawnInterval = 0.3f;
     public float difficultyRamp = 0.02f;
-    public float paddingX = 0.6f;
+    public float paddingX = 0.45f;
 
     private float timer;
     private Camera mainCam;
@@ -18,8 +18,16 @@ public class EnemySpawner : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
+        float effectiveInterval = spawnInterval;
+        if (GameManager.Instance != null && GameManager.Instance.IsSpeedBoosted)
+        {
+            effectiveInterval /= GameManager.Instance.speedMultiplierWhenBoosted;
+        }
+
         timer += Time.deltaTime;
-        if (timer >= spawnInterval)
+        if (timer >= effectiveInterval)
         {
             timer = 0f;
             SpawnEnemy();

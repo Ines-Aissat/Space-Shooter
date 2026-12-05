@@ -3,14 +3,14 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
-    public float moveSpeed = 8f;
-    public float paddingX = 0.6f;
-    public float paddingY = 0.6f;
+    public float moveSpeed = 11.5f;
+    public float paddingX = 0.45f;
+    public float paddingY = 0.45f;
 
     [Header("Shooting")]
     public GameObject laserPrefab;
     public Transform firePoint;
-    public float fireCooldown = 0.2f;
+    public float fireCooldown = 0.18f;
 
     private float nextFireTime;
     private Camera mainCam;
@@ -22,19 +22,20 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
         Move();
         Shoot();
     }
 
     void Move()
     {
-        float h = Input.GetAxisRaw("Horizontal"); // Left/Right or A/D (-1, 0, or 1)
-        float v = Input.GetAxisRaw("Vertical");   // Up/Down or W/S (-1, 0, or 1)
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
         Vector3 dir = new Vector3(h, v, 0f).normalized;
 
         transform.position += dir * moveSpeed * Time.deltaTime;
 
-        // Convert screen corners (0 to 1) into world coordinates so ship stays visible
         Vector3 min = mainCam.ViewportToWorldPoint(new Vector3(0, 0, 0));
         Vector3 max = mainCam.ViewportToWorldPoint(new Vector3(1, 1, 0));
 

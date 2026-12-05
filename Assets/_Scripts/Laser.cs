@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Laser : MonoBehaviour
 {
-    public float speed = 16f;
+    public float speed = 18f;
     public float lifeTime = 3f;
 
     void Start()
@@ -19,6 +19,11 @@ public class Laser : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.AddScore(GameManager.Instance.scorePerEnemy);
+            }
+
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
