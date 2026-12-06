@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Laser : MonoBehaviour
 {
+    public int damage = 1;
     public float speed = 18f;
     public float lifeTime = 3f;
-
 
     void Start()
     {
@@ -20,21 +20,17 @@ public class Laser : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            while (other.GetComponent<Enemy>().hp > 0)
+            Enemy enemy = other.GetComponent<Enemy>();
+            if (enemy != null)
             {
-                other.GetComponent<Enemy>().hp--;
-                other.GetComponent<Enemy>().Flash();
-                Destroy(gameObject);
-                if (GameManager.Instance != null)
-                {
-                    GameManager.Instance.AddScore(GameManager.Instance.scorePerEnemy);
-                }
-                if (other.GetComponent<Enemy>().hp <= 0)
-                {
-                    Destroy(other.gameObject);
-                }
-                break;
+                enemy.TakeDamage(damage);
             }
+            else
+            {
+                Destroy(other.gameObject);
+            }
+
+            Destroy(gameObject);
         }
     }
 }

@@ -176,8 +176,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246c5254971f04545b73bc9642116e44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 4
-  bottomBoundY: -7
+  hp: 2
+  baseSpeed: 4.5
+  breachOffset: 0.4
+  offscreenDestroyY: -9
 --- !u!95 &3597604810654810827
 Animator:
   serializedVersion: 7
