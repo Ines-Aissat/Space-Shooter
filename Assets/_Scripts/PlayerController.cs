@@ -5,7 +5,6 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 11.5f;
     public float paddingX = 0.45f;
-    public float paddingY = 0.45f;
 
     [Header("Shooting")]
     public GameObject laserPrefab;
@@ -31,17 +30,15 @@ public class PlayerController : MonoBehaviour
     void Move()
     {
         float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
-        Vector3 dir = new Vector3(h, v, 0f).normalized;
+        Vector3 dir = new Vector3(h, 0f , 0f).normalized;
 
         transform.position += dir * moveSpeed * Time.deltaTime;
 
-        Vector3 min = mainCam.ViewportToWorldPoint(new Vector3(0, 0, 0));
-        Vector3 max = mainCam.ViewportToWorldPoint(new Vector3(1, 1, 0));
+        Vector2 min = mainCam.ViewportToWorldPoint(new Vector2(0f, 0f));
+        Vector2 max = mainCam.ViewportToWorldPoint(new Vector2(1f, 1f));
 
         float clampedX = Mathf.Clamp(transform.position.x, min.x + paddingX, max.x - paddingX);
-        float clampedY = Mathf.Clamp(transform.position.y, min.y + paddingY, max.y - paddingY);
-        transform.position = new Vector3(clampedX, clampedY, 0f);
+        transform.position = new Vector3(clampedX,transform.position.y, transform.position.z);
     }
 
     void Shoot()
