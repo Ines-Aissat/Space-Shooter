@@ -48,6 +48,11 @@ public class PlayerController : MonoBehaviour
         {
             nextFireTime = Time.time + fireCooldown;
             Instantiate(laserPrefab, firePoint.position, Quaternion.identity);
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayShoot();
+            }
         }
     }
 }

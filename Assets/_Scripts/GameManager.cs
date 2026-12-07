@@ -1,6 +1,8 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -16,6 +18,13 @@ public class GameManager : MonoBehaviour
     public Text scoreText;
     public Text livesText;
     public GameObject gameOverPanel;
+
+    [Header("Health Bar")]
+    public Image healthBarImage;
+    public Sprite[] healthBarSprites;
+    public float frameDelay = 0.08f;
+
+    private Coroutine healthAnimation;
 
     public int CurrentScore { get; private set; }
     public int CurrentLives { get; private set; }
@@ -47,6 +56,11 @@ public class GameManager : MonoBehaviour
             gameOverPanel.SetActive(false);
         }
 
+        if (healthBarImage != null && healthBarSprites != null && healthBarSprites.Length > 0)
+        {
+            healthBarImage.sprite = healthBarSprites[0];
+        }
+
         UpdateUI();
     }
 
@@ -62,8 +76,22 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
 
+        int previousLives = CurrentLives;
+
         CurrentLives -= amount;
-        if (CurrentLives < 0) CurrentLives = 0;
+        CurrentLives = Mathf.Clamp(CurrentLives, 0, maxLives);
+
+        if (CurrentLives < previousLives && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayDamage();
+        }
+        
+        if (healthAnimation != null)
+        {
+            StopCoroutine(healthAnimation);
+        }
+
+        healthAnimation = StartCoroutine(PlayHealthAnimation(previousLives));
 
         UpdateUI();
 
@@ -71,6 +99,26 @@ public class GameManager : MonoBehaviour
         {
             TriggerGameOver();
         }
+    }
+
+    IEnumerator PlayHealthAnimation(int previousLives)
+    {
+        if (healthBarImage == null || healthBarSprites == null) yield break;
+
+        int startFrame = (maxLives - previousLives) * 2;
+
+        int endFrame = (maxLives - CurrentLives) * 2;
+
+        for (int i = startFrame + 1; i <= endFrame; i++)
+        {
+            if (i >= healthBarSprites.Length) break;
+
+            healthBarImage.sprite = healthBarSprites[i];
+
+            yield return new WaitForSecondsRealtime(frameDelay);
+        }
+
+        healthAnimation = null;
     }
 
     void TriggerGameOver()
@@ -87,7 +135,9 @@ public class GameManager : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
+
         Scene currentScene = SceneManager.GetActiveScene();
+        
         SceneManager.LoadScene(currentScene.name);
     }
 

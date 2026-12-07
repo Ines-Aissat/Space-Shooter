@@ -78,6 +78,12 @@ public class Enemy : MonoBehaviour
         if (hp <= 0)
         {
             isDead = true;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayExplosion();
+            }
+            
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.AddScore(GameManager.Instance.scorePerEnemy);
