@@ -23,14 +23,15 @@ public class PlayerController : MonoBehaviour
     {
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
-        Move();
-        Shoot();
+            Move();
+            Shoot();
+
     }
 
     void Move()
     {
         float h = Input.GetAxisRaw("Horizontal");
-        Vector3 dir = new Vector3(h, 0f , 0f).normalized;
+        Vector3 dir = new Vector3(h, 0f, 0f).normalized;
 
         transform.position += dir * moveSpeed * Time.deltaTime;
 
@@ -38,7 +39,7 @@ public class PlayerController : MonoBehaviour
         Vector2 max = mainCam.ViewportToWorldPoint(new Vector2(1f, 1f));
 
         float clampedX = Mathf.Clamp(transform.position.x, min.x + paddingX, max.x - paddingX);
-        transform.position = new Vector3(clampedX,transform.position.y, transform.position.z);
+        transform.position = new Vector3(clampedX, transform.position.y, transform.position.z);
     }
 
     void Shoot()
@@ -47,6 +48,11 @@ public class PlayerController : MonoBehaviour
         {
             nextFireTime = Time.time + fireCooldown;
             Instantiate(laserPrefab, firePoint.position, Quaternion.identity);
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayShoot();
+            }
         }
     }
 }
