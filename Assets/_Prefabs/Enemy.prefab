@@ -180,6 +180,9 @@ MonoBehaviour:
   baseSpeed: 4.5
   breachOffset: 0.4
   offscreenDestroyY: -9
+  explosionPrefab: {fileID: 8137798689625293308, guid: 099d68c9546549c42af0c456d6e3dcc3, type: 3}
+  flashDuration: 0.12
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!95 &3597604810654810827
 Animator:
   serializedVersion: 7

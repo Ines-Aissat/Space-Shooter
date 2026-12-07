@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
     public float offscreenDestroyY = -9f;
 
     [Header("Hit Flash")]
+    [Header("Explosion")]
+    public GameObject explosionPrefab;
     public float flashDuration = 0.12f;
     public Color hitColor = Color.red;
 
@@ -80,6 +82,12 @@ public class Enemy : MonoBehaviour
             {
                 GameManager.Instance.AddScore(GameManager.Instance.scorePerEnemy);
             }
+
+            if (explosionPrefab != null)
+            {
+                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            }
+            
             Destroy(gameObject);
         }
         else
